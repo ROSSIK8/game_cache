@@ -5,18 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>GAME CACHE</title>
 <style>
-  /* Глобальный сброс + тёмный фон на весь экран, чтобы не было белых полос */
+  /* Сброс без блокировки скролла */
   html, body {
     margin: 0;
     padding: 0;
     width: 100%;
-    min-height: 100%;
     background: #03081a;
-    overflow-x: hidden;
-    overscroll-behavior: none;
   }
   body {
     -webkit-text-size-adjust: 100%;
+    overflow-x: hidden; /* режем только горизонталь, вертикаль не трогаем */
   }
 
   .vb-m1l, .vb-m1l * { box-sizing: border-box; }
@@ -32,6 +30,7 @@
 
     margin: 0;
     width: 100%;
+    min-height: 100vh;        /* fallback */
     min-height: 100dvh;
     background: var(--bg);
     color: var(--text);
@@ -40,7 +39,6 @@
     overflow-x: hidden;
   }
 
-  /* Фоновые градиенты */
   .vb-m1l::before {
     content: "";
     position: absolute;
@@ -58,14 +56,13 @@
     z-index: 1;
     max-width: 720px;
     margin: 0 auto;
-    padding: 12px 12px;
+    padding: 12px;
     display: flex;
     flex-direction: column;
     gap: 12px;
-    min-height: 100dvh;
+    /* ВАЖНО: убрали min-height: 100dvh, чтобы не ломать расчёт скролла */
   }
 
-  /* Сетка игр: мобильные 2 колонки, ПК 3 колонки */
   .vb-m1l-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -97,7 +94,7 @@
     aspect-ratio: 4 / 3;
     border-radius: 14px;
     overflow: hidden;
-    background: #070d20; /* подстраховка на время загрузки картинки */
+    background: #070d20;
   }
   .vb-m1l-card__media img {
     width: 100%;
@@ -126,7 +123,6 @@
   .vb-m1l-card__btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
   .vb-m1l-card__btn:active { transform: translateY(0); }
 
-  /* Кнопки под сеткой */
   .vb-m1l-actions {
     display: flex;
     flex-direction: column;
@@ -165,14 +161,9 @@
     gap: 10px;
     width: 100%;
   }
-  .vb-m1l-cta__icon {
-    display: grid;
-    place-items: center;
-    flex: none;
-  }
+  .vb-m1l-cta__icon { display: grid; place-items: center; flex: none; }
   .vb-m1l-cta__arrow { flex: none; font-size: 18px; line-height: 1; }
 
-  /* ПК / планшет: 3 колонки, кнопки в ряд */
   @media (min-width: 640px) {
     .vb-m1l__page {
       max-width: 900px;
@@ -191,27 +182,15 @@
     }
   }
 
-  /* Очень узкие экраны */
   @media (max-width: 400px) {
     .vb-m1l-card__btn { font-size: 11px; }
     .vb-m1l-cta { font-size: 14px; }
   }
 
-  /* Отступы под вырезы/жесты на мобильных */
+  /* Safe-area без перезаписи всех padding'ов */
   @supports (padding: env(safe-area-inset-bottom)) {
-    .vb-m1l__page {
-      padding-left: max(12px, env(safe-area-inset-left));
-      padding-right: max(12px, env(safe-area-inset-right));
-      padding-bottom: max(12px, env(safe-area-inset-bottom));
-      padding-top: max(12px, env(safe-area-inset-top));
-    }
-    @media (min-width: 640px) {
-      .vb-m1l__page {
-        padding-left: max(24px, env(safe-area-inset-left));
-        padding-right: max(24px, env(safe-area-inset-right));
-        padding-bottom: max(24px, env(safe-area-inset-bottom));
-        padding-top: max(20px, env(safe-area-inset-top));
-      }
+    body {
+      padding-bottom: env(safe-area-inset-bottom);
     }
   }
 
