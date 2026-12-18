@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>GAME CACHE</title>
 <style>
-  /* Сброс без блокировки скролла */
   html, body {
     margin: 0;
     padding: 0;
@@ -14,7 +13,7 @@
   }
   body {
     -webkit-text-size-adjust: 100%;
-    overflow-x: hidden; /* режем только горизонталь, вертикаль не трогаем */
+    overflow-x: hidden;
   }
 
   .vb-m1l, .vb-m1l * { box-sizing: border-box; }
@@ -30,7 +29,7 @@
 
     margin: 0;
     width: 100%;
-    min-height: 100vh;        /* fallback */
+    min-height: 100vh;
     min-height: 100dvh;
     background: var(--bg);
     color: var(--text);
@@ -60,7 +59,6 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
-    /* ВАЖНО: убрали min-height: 100dvh, чтобы не ломать расчёт скролла */
   }
 
   .vb-m1l-grid {
@@ -90,17 +88,41 @@
   }
 
   .vb-m1l-card__media {
+    position: relative;
     width: 100%;
     aspect-ratio: 4 / 3;
     border-radius: 14px;
     overflow: hidden;
     background: #070d20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
+
+  /* Заблюренный фон из той же картинки */
+  .vb-m1l-card__media::before {
+    content: "";
+    position: absolute;
+    inset: -20px;
+    background-image: var(--bg-img);
+    background-size: cover;
+    background-position: center;
+    filter: blur(18px) saturate(1.2);
+    transform: scale(1.15);
+    opacity: 0.85;
+    z-index: 0;
+  }
+
   .vb-m1l-card__media img {
+    position: relative;
+    z-index: 1;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    object-position: center;
     display: block;
+    transform: scale(1.3); /* приближение на 30% */
+    transform-origin: center;
   }
 
   .vb-m1l-card__btn {
@@ -145,6 +167,9 @@
     cursor: pointer;
     box-shadow: 0 10px 34px rgba(30,107,255,0.45), 0 0 60px rgba(30,107,255,0.2);
     transition: filter 0.2s ease, transform 0.2s ease;
+    text-decoration: none;
+    display: block;
+    text-align: center;
   }
   .vb-m1l-cta:hover { filter: brightness(1.1); transform: translateY(-2px); }
 
@@ -174,7 +199,9 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
     }
-    .vb-m1l-card__media { aspect-ratio: 16 / 10; }
+    .vb-m1l-card__media {
+      aspect-ratio: 16 / 10;
+    }
     .vb-m1l-card__btn { font-size: 14px; padding: 12px 8px; }
     .vb-m1l-actions {
       flex-direction: row;
@@ -187,11 +214,8 @@
     .vb-m1l-cta { font-size: 14px; }
   }
 
-  /* Safe-area без перезаписи всех padding'ов */
   @supports (padding: env(safe-area-inset-bottom)) {
-    body {
-      padding-bottom: env(safe-area-inset-bottom);
-    }
+    body { padding-bottom: env(safe-area-inset-bottom); }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -204,46 +228,46 @@
   <div class="vb-m1l__page">
 
     <section class="vb-m1l-grid" aria-label="Игры">
-      <a class="vb-m1l-card" href="#">
-        <div class="vb-m1l-card__media">
-          <img src="https://static.tildacdn.com/tila3435-3930-4532-a335-323031636630/photo-1758073519996-.jpg" alt="Игра 1">
+      <a class="vb-m1l-card" href="https://r1wzrnh.com/v3/5768/tower-rush?p=ue8y" target="_blank" rel="noopener noreferrer">
+        <div class="vb-m1l-card__media" style="--bg-img: url('tower-rush.webp')">
+          <img src="tower-rush.webp" alt="Tower Rush">
         </div>
         <button class="vb-m1l-card__btn" type="button">Играть</button>
       </a>
-      <a class="vb-m1l-card" href="#">
-        <div class="vb-m1l-card__media">
-          <img src="https://static.tildacdn.com/tila3062-3234-4035-a636-633033326632/photo-1519608487953-.jpg" alt="Игра 2">
+      <a class="vb-m1l-card" href="https://r1wzrnh.com/v3/2158/1win-mines?p=vqzo" target="_blank" rel="noopener noreferrer">
+        <div class="vb-m1l-card__media" style="--bg-img: url('mines.avif')">
+          <img src="mines.avif" alt="1win Mines">
         </div>
         <button class="vb-m1l-card__btn" type="button">Играть</button>
       </a>
-      <a class="vb-m1l-card" href="#">
-        <div class="vb-m1l-card__media">
-          <img src="https://static.tildacdn.com/tila3564-3739-4131-a534-653065333533/photo-1594267100238-.jpg" alt="Игра 3">
+      <a class="vb-m1l-card" href="https://r1wzrnh.com/v3/5651/landing-aviamasters-demo?p=37sot" target="_blank" rel="noopener noreferrer">
+        <div class="vb-m1l-card__media" style="--bg-img: url('aviamasters.avif')">
+          <img src="aviamasters.avif" alt="Aviamasters">
         </div>
         <button class="vb-m1l-card__btn" type="button">Играть</button>
       </a>
-      <a class="vb-m1l-card" href="#">
-        <div class="vb-m1l-card__media">
-          <img src="https://static.tildacdn.com/tila3932-3639-4039-b432-316231663938/photo-1557683316-973.jpg" alt="Игра 4">
+      <a class="vb-m1l-card" href="https://r1wzrnh.com/v3/aviator-fire?p=bx84" target="_blank" rel="noopener noreferrer">
+        <div class="vb-m1l-card__media" style="--bg-img: url('Aviator-Fire.avif')">
+          <img src="Aviator-Fire.avif" alt="Aviator Fire">
         </div>
         <button class="vb-m1l-card__btn" type="button">Играть</button>
       </a>
-      <a class="vb-m1l-card" href="#">
-        <div class="vb-m1l-card__media">
-          <img src="https://static.tildacdn.com/tila3435-3930-4532-a335-323031636630/photo-1758073519996-.jpg" alt="Игра 5">
+      <a class="vb-m1l-card" href="https://r1wzrnh.com/v3/jetx-landing?p=b3vma" target="_blank" rel="noopener noreferrer">
+        <div class="vb-m1l-card__media" style="--bg-img: url('jetx.png')">
+          <img src="jetx.png" alt="JetX">
         </div>
         <button class="vb-m1l-card__btn" type="button">Играть</button>
       </a>
-      <a class="vb-m1l-card" href="#">
-        <div class="vb-m1l-card__media">
-          <img src="https://static.tildacdn.com/tila3062-3234-4035-a636-633033326632/photo-1519608487953-.jpg" alt="Игра 6">
+      <a class="vb-m1l-card" href="https://r1wzrnh.com/v3/fortune-tiger?p=0zzj" target="_blank" rel="noopener noreferrer">
+        <div class="vb-m1l-card__media" style="--bg-img: url('Fortune-Tiger.avif')">
+          <img src="Fortune-Tiger.avif" alt="Fortune Tiger">
         </div>
         <button class="vb-m1l-card__btn" type="button">Играть</button>
       </a>
     </section>
 
     <section class="vb-m1l-actions" aria-label="Переходы">
-      <button class="vb-m1l-cta" type="button">
+      <a class="vb-m1l-cta" href="https://r1wzrnh.com/casino/list?open=register&p=hev1" target="_blank" rel="noopener noreferrer">
         <span class="vb-m1l-cta__inner">
           <span class="vb-m1l-cta__icon" aria-hidden="true">
             <svg width="16" height="16" viewBox="0 0 18 18" fill="none"><path d="M9 1l2.2 5.8L17 9l-5.8 2.2L9 17l-2.2-5.8L1 9l5.8-2.2L9 1z" fill="#fff"/></svg>
@@ -251,9 +275,9 @@
           <span>Перейти на 1win</span>
           <span class="vb-m1l-cta__arrow" aria-hidden="true">→</span>
         </span>
-      </button>
+      </a>
 
-      <button class="vb-m1l-cta vb-m1l-cta--secondary" type="button">
+      <a class="vb-m1l-cta vb-m1l-cta--secondary" href="https://t.me/+jlq85ayFw0UzZGJi" target="_blank" rel="noopener noreferrer">
         <span class="vb-m1l-cta__inner">
           <span class="vb-m1l-cta__icon" aria-hidden="true">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21.5 4.5L2.9 11.7c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.5c.2.6.1.8.8.8.5 0 .8-.2 1.1-.5l2.6-2.5 5.3 3.9c1 .5 1.7.2 1.9-.9l3.4-16c.3-1.4-.5-2-1.4-1.6z" fill="#fff"/></svg>
@@ -261,7 +285,7 @@
           <span>Гайды в Telegram</span>
           <span class="vb-m1l-cta__arrow" aria-hidden="true">→</span>
         </span>
-      </button>
+      </a>
     </section>
 
   </div>
