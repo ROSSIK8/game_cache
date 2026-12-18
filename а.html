@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA</title>
+<style>
+  .vb-m1l, .vb-m1l * { box-sizing: border-box; }
+  .vb-m1l input, .vb-m1l textarea, .vb-m1l select { font: inherit; }
+
+  .vb-m1l {
+    --bg: #03081a;
+    --card: #0a1028;
+    --accent1: #1e6bff;
+    --accent2: #3a8bff;
+    --border: rgba(30, 107, 255, 0.3);
+    --text: #ffffff;
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', 'Montserrat', -apple-system, 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+  .vb-m1l::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(600px 400px at 85% -5%, rgba(30,107,255,0.22), transparent 65%),
+      radial-gradient(500px 500px at 10% 45%, rgba(30,107,255,0.12), transparent 70%),
+      radial-gradient(600px 400px at 90% 95%, rgba(58,139,255,0.15), transparent 65%);
+    z-index: 0;
+  }
+  .vb-m1l__page {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 100dvh;
+  }
+
+  /* Сетка игр */
+  .vb-m1l-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .vb-m1l-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 10px;
+    text-decoration: none;
+    color: var(--text);
+    box-shadow: 0 8px 30px rgba(3,8,26,0.5), 0 0 24px rgba(30,107,255,0.08);
+    transition: transform 0.25s cubic-bezier(0.22,1,0.36,1), box-shadow 0.25s ease;
+    min-width: 0;
+  }
+  .vb-m1l-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 40px rgba(3,8,26,0.6), 0 0 34px rgba(30,107,255,0.18);
+  }
+  .vb-m1l-card__media {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .vb-m1l-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .vb-m1l-card__btn {
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--accent1), var(--accent2));
+    color: #fff;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 10px 6px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(30,107,255,0.4);
+    transition: filter 0.2s ease, transform 0.2s ease;
+    width: 100%;
+  }
+  .vb-m1l-card__btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+  .vb-m1l-card__btn:active { transform: translateY(0); }
+
+  /* Кнопки под сеткой */
+  .vb-m1l-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 2px;
+  }
+  .vb-m1l-cta {
+    flex: 1;
+    width: 100%;
+    border: none;
+    border-radius: 20px;
+    background: linear-gradient(135deg, var(--accent1), var(--accent2));
+    color: #fff;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 15px;
+    padding: 16px 18px;
+    cursor: pointer;
+    box-shadow: 0 10px 34px rgba(30,107,255,0.45), 0 0 60px rgba(30,107,255,0.2);
+    transition: filter 0.2s ease, transform 0.2s ease;
+  }
+  .vb-m1l-cta:hover { filter: brightness(1.1); transform: translateY(-2px); }
+  .vb-m1l-cta--secondary {
+    background: linear-gradient(135deg, #2a3a6a, #1f2c52);
+    border: 1px solid rgba(58,139,255,0.35);
+    box-shadow: 0 10px 30px rgba(3,8,26,0.5);
+  }
+  .vb-m1l-cta__inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+  }
+  .vb-m1l-cta__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+  .vb-m1l-cta__arrow { flex: none; font-size: 18px; line-height: 1; }
+
+  @media (min-width: 640px) {
+    .vb-m1l__page {
+      max-width: 900px;
+      padding: 20px 24px;
+      gap: 16px;
+    }
+    .vb-m1l-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .vb-m1l-card__media { aspect-ratio: 16 / 10; }
+    .vb-m1l-card__btn { font-size: 14px; padding: 12px 8px; }
+    .vb-m1l-actions {
+      flex-direction: row;
+      gap: 14px;
+    }
+  }
+  @media (max-width: 400px) {
+    .vb-m1l-card__btn { font-size: 11px; }
+    .vb-m1l-cta { font-size: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vb-m1l * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="vb-m1l">
+  <div class="vb-m1l__page">
+
+    <section class="vb-m1l-grid" aria-label="Игры">
+      <a class="vb-m1l-card" href="#">
+        <div class="vb-m1l-card__media">
+          <img src="https://static.tildacdn.com/tila3435-3930-4532-a335-323031636630/photo-1758073519996-.jpg" alt="Игра 1">
+        </div>
+        <button class="vb-m1l-card__btn" type="button">Играть</button>
+      </a>
+      <a class="vb-m1l-card" href="#">
+        <div class="vb-m1l-card__media">
+          <img src="https://static.tildacdn.com/tila3062-3234-4035-a636-633033326632/photo-1519608487953-.jpg" alt="Игра 2">
+        </div>
+        <button class="vb-m1l-card__btn" type="button">Играть</button>
+      </a>
+      <a class="vb-m1l-card" href="#">
+        <div class="vb-m1l-card__media">
+          <img src="https://static.tildacdn.com/tila3564-3739-4131-a534-653065333533/photo-1594267100238-.jpg" alt="Игра 3">
+        </div>
+        <button class="vb-m1l-card__btn" type="button">Играть</button>
+      </a>
+      <a class="vb-m1l-card" href="#">
+        <div class="vb-m1l-card__media">
+          <img src="https://static.tildacdn.com/tila3932-3639-4039-b432-316231663938/photo-1557683316-973.jpg" alt="Игра 4">
+        </div>
+        <button class="vb-m1l-card__btn" type="button">Играть</button>
+      </a>
+      <a class="vb-m1l-card" href="#">
+        <div class="vb-m1l-card__media">
+          <img src="https://static.tildacdn.com/tila3435-3930-4532-a335-323031636630/photo-1758073519996-.jpg" alt="Игра 5">
+        </div>
+        <button class="vb-m1l-card__btn" type="button">Играть</button>
+      </a>
+      <a class="vb-m1l-card" href="#">
+        <div class="vb-m1l-card__media">
+          <img src="https://static.tildacdn.com/tila3062-3234-4035-a636-633033326632/photo-1519608487953-.jpg" alt="Игра 6">
+        </div>
+        <button class="vb-m1l-card__btn" type="button">Играть</button>
+      </a>
+    </section>
+
+    <section class="vb-m1l-actions" aria-label="Переходы">
+      <button class="vb-m1l-cta" type="button">
+        <span class="vb-m1l-cta__inner">
+          <span class="vb-m1l-cta__icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 18 18" fill="none"><path d="M9 1l2.2 5.8L17 9l-5.8 2.2L9 17l-2.2-5.8L1 9l5.8-2.2L9 1z" fill="#fff"/></svg>
+          </span>
+          <span>Перейти на 1win</span>
+          <span class="vb-m1l-cta__arrow" aria-hidden="true">→</span>
+        </span>
+      </button>
+
+      <button class="vb-m1l-cta vb-m1l-cta--secondary" type="button">
+        <span class="vb-m1l-cta__inner">
+          <span class="vb-m1l-cta__icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21.5 4.5L2.9 11.7c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.5c.2.6.1.8.8.8.5 0 .8-.2 1.1-.5l2.6-2.5 5.3 3.9c1 .5 1.7.2 1.9-.9l3.4-16c.3-1.4-.5-2-1.4-1.6z" fill="#fff"/></svg>
+          </span>
+          <span>Гайды в Telegram</span>
+          <span class="vb-m1l-cta__arrow" aria-hidden="true">→</span>
+        </span>
+      </button>
+    </section>
+
+  </div>
+</div>
+</body>
+</html>
