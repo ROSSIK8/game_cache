@@ -2,9 +2,23 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>GAME CACHE</title>
 <style>
+  /* Глобальный сброс + тёмный фон на весь экран, чтобы не было белых полос */
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    background: #03081a;
+    overflow-x: hidden;
+    overscroll-behavior: none;
+  }
+  body {
+    -webkit-text-size-adjust: 100%;
+  }
+
   .vb-m1l, .vb-m1l * { box-sizing: border-box; }
   .vb-m1l input, .vb-m1l textarea, .vb-m1l select { font: inherit; }
 
@@ -15,14 +29,18 @@
     --accent2: #3a8bff;
     --border: rgba(30, 107, 255, 0.3);
     --text: #ffffff;
+
     margin: 0;
+    width: 100%;
+    min-height: 100dvh;
     background: var(--bg);
     color: var(--text);
     font-family: 'Inter', 'Montserrat', -apple-system, 'Segoe UI', sans-serif;
-    min-height: 100vh;
     position: relative;
     overflow-x: hidden;
   }
+
+  /* Фоновые градиенты */
   .vb-m1l::before {
     content: "";
     position: absolute;
@@ -34,6 +52,7 @@
       radial-gradient(600px 400px at 90% 95%, rgba(58,139,255,0.15), transparent 65%);
     z-index: 0;
   }
+
   .vb-m1l__page {
     position: relative;
     z-index: 1;
@@ -46,12 +65,14 @@
     min-height: 100dvh;
   }
 
-  /* Сетка игр */
+  /* Сетка игр: мобильные 2 колонки, ПК 3 колонки */
   .vb-m1l-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
+    width: 100%;
   }
+
   .vb-m1l-card {
     display: flex;
     flex-direction: column;
@@ -70,11 +91,13 @@
     transform: translateY(-2px);
     box-shadow: 0 14px 40px rgba(3,8,26,0.6), 0 0 34px rgba(30,107,255,0.18);
   }
+
   .vb-m1l-card__media {
     width: 100%;
     aspect-ratio: 4 / 3;
     border-radius: 14px;
     overflow: hidden;
+    background: #070d20; /* подстраховка на время загрузки картинки */
   }
   .vb-m1l-card__media img {
     width: 100%;
@@ -82,6 +105,7 @@
     object-fit: cover;
     display: block;
   }
+
   .vb-m1l-card__btn {
     border: none;
     border-radius: 14px;
@@ -97,6 +121,7 @@
     box-shadow: 0 6px 18px rgba(30,107,255,0.4);
     transition: filter 0.2s ease, transform 0.2s ease;
     width: 100%;
+    min-height: 44px;
   }
   .vb-m1l-card__btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
   .vb-m1l-card__btn:active { transform: translateY(0); }
@@ -107,7 +132,9 @@
     flex-direction: column;
     gap: 10px;
     margin-top: 2px;
+    width: 100%;
   }
+
   .vb-m1l-cta {
     flex: 1;
     width: 100%;
@@ -124,11 +151,13 @@
     transition: filter 0.2s ease, transform 0.2s ease;
   }
   .vb-m1l-cta:hover { filter: brightness(1.1); transform: translateY(-2px); }
+
   .vb-m1l-cta--secondary {
     background: linear-gradient(135deg, #2a3a6a, #1f2c52);
     border: 1px solid rgba(58,139,255,0.35);
     box-shadow: 0 10px 30px rgba(3,8,26,0.5);
   }
+
   .vb-m1l-cta__inner {
     display: flex;
     align-items: center;
@@ -143,6 +172,7 @@
   }
   .vb-m1l-cta__arrow { flex: none; font-size: 18px; line-height: 1; }
 
+  /* ПК / планшет: 3 колонки, кнопки в ряд */
   @media (min-width: 640px) {
     .vb-m1l__page {
       max-width: 900px;
@@ -150,7 +180,7 @@
       gap: 16px;
     }
     .vb-m1l-grid {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
     }
     .vb-m1l-card__media { aspect-ratio: 16 / 10; }
@@ -160,10 +190,31 @@
       gap: 14px;
     }
   }
+
+  /* Очень узкие экраны */
   @media (max-width: 400px) {
     .vb-m1l-card__btn { font-size: 11px; }
     .vb-m1l-cta { font-size: 14px; }
   }
+
+  /* Отступы под вырезы/жесты на мобильных */
+  @supports (padding: env(safe-area-inset-bottom)) {
+    .vb-m1l__page {
+      padding-left: max(12px, env(safe-area-inset-left));
+      padding-right: max(12px, env(safe-area-inset-right));
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
+      padding-top: max(12px, env(safe-area-inset-top));
+    }
+    @media (min-width: 640px) {
+      .vb-m1l__page {
+        padding-left: max(24px, env(safe-area-inset-left));
+        padding-right: max(24px, env(safe-area-inset-right));
+        padding-bottom: max(24px, env(safe-area-inset-bottom));
+        padding-top: max(20px, env(safe-area-inset-top));
+      }
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .vb-m1l * { transition: none !important; }
   }
